@@ -149,6 +149,71 @@ if __name__ == "__main__":
     builder.produce_part_b()
     builder.product.list_parts()
 ```
+## Abstract Factory(JavaScript)
+
+El patrón de fábrica abstracto proporciona una manera de encapsular un grupo de fábricas individuales que tienen un tema común sin especificar sus clases concretas. 
+En uso normal, el software cliente crea una implementación concreta de la fábrica abstracta y luego usa la interfaz genérica de la fábrica para crear los objetos concretos que forman parte del tema. El cliente no sabe qué objetos concretos obtiene de cada una de estas fábricas internas, ya que utiliza únicamente las interfaces genéricas de sus productos. 
+Este patrón separa los detalles de implementación de un conjunto de objetos de su uso general y se basa en la composición de objetos, ya que la creación de objetos se implementa en métodos expuestos en la interfaz de fábrica. 
+```
+1.	function Employee(name) {
+2.	    this.name = name;
+3.	 
+4.	    this.say = function () {
+5.	        log.add("I am employee " + name);
+6.	    };
+7.	}
+8.	 
+9.	function EmployeeFactory() {
+10.	 
+11.	    this.create = function(name) {
+12.	        return new Employee(name);
+13.	    };
+14.	}
+15.	 
+16.	function Vendor(name) {
+17.	    this.name = name;
+18.	 
+19.	    this.say = function () {
+20.	        log.add("I am vendor " + name);
+21.	    };
+22.	}
+23.	 
+24.	function VendorFactory() {
+25.	 
+26.	    this.create = function(name) {
+27.	        return new Vendor(name);
+28.	    };
+29.	}
+30.	 
+31.	// log helper
+32.	var log = (function () {
+33.	    var log = "";
+34.	 
+35.	    return {
+36.	        add: function (msg) { log += msg + "\n"; },
+37.	        show: function () { alert(log); log = ""; }
+38.	    }
+39.	})();
+40.	 
+41.	function run() {
+42.	    var persons = [];
+43.	    var employeeFactory = new EmployeeFactory();
+44.	    var vendorFactory = new VendorFactory();
+45.	 
+46.	    persons.push(employeeFactory.create("Joan DiSilva"));
+47.	    persons.push(employeeFactory.create("Tim O'Neill"));
+48.	    persons.push(vendorFactory.create("Gerald Watson"));
+49.	    persons.push(vendorFactory.create("Nicole McNight"));
+50.	 
+51.	    for (var i = 0, len = persons.length; i < len; i++) {
+52.	        persons[i].say();
+53.	    }
+54.	 
+55.	    log.show();
+56.	}
+
+```
+
 
 ## Patrones estructurales
 ## Adapter(Python)
@@ -240,5 +305,102 @@ if __name__ == "__main__":
 
 
 ```
+## Composite(JavaScript)
+El patrón compuesto permite la creación de objetos con propiedades que son elementos primitivos o una colección de objetos. Cada elemento de la colección puede contener otras colecciones, creando estructuras profundamente anidadas.
+Un control de árbol es un ejemplo perfecto de un patrón compuesto. Los nodos del árbol contienen un objeto individual o un grupo de objetos.
+Todos los nodos del patrón compuesto comparten un conjunto común de propiedades y métodos que admiten objetos individuales, así como colecciones de objetos.
+ Esta interfaz común facilita enormemente el diseño y la construcción de algoritmos recursivos que iteran sobre cada objeto en la colección compuesta.
+
+Como implementarlo
+Imaginemos un escenario en el que tenemos que validar una estructura de datos utilizada para dar de alta un nuevo usuario en un sistema.
+
+### Como implementarlo
+Imaginemos un escenario en el que tenemos que validar una estructura de datos utilizada para dar de alta un nuevo usuario en un sistema.
+```
+
+public class NewUserInfo {
+
+    private String name;
+    private String surname;
+    private Address address;
+    private int age;
+    private String password;
+    //...
+}
+
+public class Address {
+
+    private String line1;
+    private String line2;
+    private String county;
+    private String city;
+    private String postcode;
+    //...
+}
+Los datos pueden provenir de un servicio web, un formulario HTML…no es demasiado importante para el ejemplo.
+Lo que queremos es crear un clase Validator que reciba la instancia de NewUserInfo y devuelva una lista de Strings con todos los errores encontrados (campos sin rellenar, password insegura, menor de edad…). Es decir, queremos esto:
+public interface Validator<T> {
+
+    List<String> validate(T info);
+}
+La interfaz es genérica, ya que así podríamos reutilizarla para otras estrucuturas de datos.
+Sin el patrón Composite, lo normal sería crear una implementación, NewUserInfoValidator, que fuera validando de forma sucesiva todos y cada uno de los campos, con la complejidad añadida de que cada campo requiere de validaciones diferentes. Por mucho que intentemos seguir las prácticas de Clean Code, lo más normal es que esa clase crezca a varios cientos de líneas, y que además requiera de mantenimiento posterior cada vez que necesitemos añadir un nuevo campo a la estructura de datos o una nueva validación a uno de los campos existentes. Por no hablar de lo monstruosos que pueden llegar a ser los tests.
+
+```
+Ejemplo:
+```
+package patterns.composite;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class Manager implements Employee {
+
+    private List<Employee> employees = new ArrayList<>();
+    private String name;
+
+    public Manager(String name) {
+        this.name = name;
+    }
+
+    @Override
+    public List<Employee> getEmployees() {
+        return this.employees;
+    }
+
+    @Override
+    public void add(Employee e) {
+        if (e != null) {
+            this.employees.add(e);
+        }
+    }
+
+    @Override
+    public void remove(Employee e) {
+        if (e != null) {
+            this.employees.remove(e);
+        }
+    }
+
+    @Override
+    public int calculatePoints() {
+        if (this.employees.isEmpty()) {
+            return 0;
+        }
+        return Math.round(this.employees.stream().mapToInt(e -> {
+            System.out.println(e);
+            return e.calculatePoints();
+        }).sum());
+    }
+
+    @Override
+    public String getName() {
+        return this.name;
+    }
+
+}
+```
+
+
 
 ## Patrones de comportamiento
