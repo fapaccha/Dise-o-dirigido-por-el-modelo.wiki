@@ -23,7 +23,7 @@ Los patrones estructurales más habituales son:
 * Decorator: Permite añadir funcionalidad extra a un objeto (decora el objeto) sin modificar el comportamiento del resto de instancias.
 * Facade: Una fachada es un objeto que crea una interfaz simplificada para tratar con otra parte del código más compleja.
 
-## Patrones comportamentales
+## Patrones de comportamiento
 
 Los patrones comportamentales nos ayudan a definir la forma en la que los objetos interactúan entre ellos.
 Algunos de los más conocidos (por citar unos pocos) son:
