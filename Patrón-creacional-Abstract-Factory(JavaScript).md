@@ -1,8 +1,19 @@
 ## Abstract Factory(JavaScript)
 
-El patrón de fábrica abstracto proporciona una manera de encapsular un grupo de fábricas individuales que tienen un tema común sin especificar sus clases concretas. 
-En uso normal, el software cliente crea una implementación concreta de la fábrica abstracta y luego usa la interfaz genérica de la fábrica para crear los objetos concretos que forman parte del tema. El cliente no sabe qué objetos concretos obtiene de cada una de estas fábricas internas, ya que utiliza únicamente las interfaces genéricas de sus productos. 
-Este patrón separa los detalles de implementación de un conjunto de objetos de su uso general y se basa en la composición de objetos, ya que la creación de objetos se implementa en métodos expuestos en la interfaz de fábrica. 
+Este patrón se le considera como super-factory, ya que de manera interna tiene dos o más Factory Method
+Tomando en cuenta la siguiente imagen:
+![IM1](https://miro.medium.com/max/700/1*oJxOZv6s6cyp4R38rufN3Q.png)
+
+Podemos observar que tenemos una clase principal Vehicle y que tenemos 8 subclases (4 para carros, 4 para motos), para llegar al patrón de Abstract Factory, primero debemos usar el Factory Method:
+
+![Im2](https://miro.medium.com/max/700/1*tdDg4rotUv5_4U38egApvw.png)
+
+Lo que hacemos es crear un Factory para cada uno de los tipos MotorcycleFactory y CarFactory, donde cada uno de ellos va a hacer la instancia del objeto dependiendo de las propiedades que se le pasen; hasta aquí hemos cumplido con el patrón de Factory Method, ahora lo que vamos a hacer es crear un super-factory FactoryProvider, para que esté a su vez mande a llamar los factory MotorcycleFactory, CarFactory.
+
+![im3](https://miro.medium.com/max/700/1*jcDjFQ00zzb-NKKtCJmtJQ.png)
+
+
+
 ```
 1.	function Employee(name) {
 2.	    this.name = name;
