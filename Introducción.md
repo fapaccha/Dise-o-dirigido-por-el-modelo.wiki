@@ -31,3 +31,7 @@ Algunos de los más conocidos (por citar unos pocos) son:
 * Observer: Los objetos son capaces de suscribirse a una serie de eventos que otro objeto va a emitir, y serán avisados cuando esto ocurra.
 * Strategy: Permite la selección del algoritmo que ejecuta cierta acción en tiempo de ejecución.
 * Template Method: Especifica el esqueleto de un algoritmo, permitiendo a las subclases definir cómo implementan el comportamiento real.
+
+
+## Links de Acceso a videos:
+https://www.youtube.com/watch?v=L_v8AdljBKo
